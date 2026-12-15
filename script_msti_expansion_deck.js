@@ -160,6 +160,39 @@ const colChart = (o) => ({
   dataLabelFormatCode: "#,##0", valAxisLabelFormatCode: "#,##0",
 });
 
+
+// ---------- Slide : Plan (FY 25-26 to FY 27-28) vs Status ----------
+{
+  const sl = frame("MSTI Expansion Plan : Plan (FY 25-26 to FY 27-28) & Status",
+    "MSTI Expansion Plan as explained by MSTI Management to MSIL Management (04 Jul 2025); Plan vs Actual (FY 26-27 actual till Nov'26); EC Meeting deck (Dec 2026)");
+  const G = (t, o = {}) => ({ text: t, options: { bold: true, color: NAVY, fill: { color: LBLUE }, align: "center", valign: "middle", ...o } });
+  const st = (t, c = TXT, b = false) => L(t, { color: c, bold: b });
+  const own = [
+    ["1", "Noida", "ELV", "Existing", "14,100", "19,800", "21,600", st("FY 25-26: 6,900 (~49%)  |  FY 26-27: 5,692 till Nov'26 (~29%)", RED, true)],
+    ["2", "Kadi (TTRI-GJ)", "Integrated", "Apr'26", "–", "300", "600", st("SOP due Apr'26 – not started; 0 ELV till Nov'26", RED, true)],
+    ["3", "Bangalore", "ELV", "Oct'26", "–", "1,500", "6,000", st("SOP due Oct'26 – not started; 0 ELV till Nov'26", RED, true)],
+    ["4", "Ahmedabad", "Integrated", "Apr'27", "–", "–", "3,000", st("SOP due Apr'27 – yet to start")],
+    ["5", "Kharkhoda", "Integrated", "Oct'27", "–", "–", "3,000", st("SOP due Oct'27 – yet to start")],
+  ];
+  const fr = ["A", "B", "C", "D"].map(x => [x, "Franchise RVSF – " + x, "Franchisee", "Apr'27", "–", "–", "1,000"]);
+  const rows = [
+    [H("Type", { rowspan: 2 }), H("S.N", { rowspan: 2 }), H("Location", { rowspan: 2 }), H("Facility", { rowspan: 2 }), H("SOP", { rowspan: 2 }),
+     H("Plan – ELV collection (Nos)", { colspan: 3 }), H("Status (Actual)", { rowspan: 2 })],
+    [H("FY 25-26"), H("FY 26-27"), H("FY 27-28")],
+  ];
+  own.forEach((r, i) => rows.push([...(i === 0 ? [G("MSTI\nOwn RVSF", { rowspan: own.length })] : []),
+    C(r[0]), L(r[1], { bold: true }), C(r[2]), C(r[3]), C(r[4]), C(r[5]), C(r[6]), r[7]]));
+  fr.forEach((r, i) => rows.push([...(i === 0 ? [G("Franchise\nRVSF", { rowspan: fr.length })] : []),
+    C(r[0]), L(r[1], { bold: true }), C(r[2]), C(r[3]), C(r[4]), C(r[5]), C(r[6]),
+    ...(i === 0 ? [L("Dealer Franchise model studied (small & big RVSF) – proposal discontinued", { rowspan: fr.length, color: RED, bold: true, valign: "middle" })] : [])]));
+  const T = (t) => C(t, { bold: true, fill: { color: "F2F2F2" } });
+  rows.push([{ text: "Total plan", options: { colspan: 5, bold: true, align: "right", fill: { color: "F2F2F2" } } }, T("14,100"), T("21,600"), T("38,200"),
+    L("Actual: 6,900 (FY 25-26) | 5,692 till Nov'26 (FY 26-27)", { bold: true, color: RED, fill: { color: "F2F2F2" } })]);
+  sl.addTable(rows, { ...TBL, fontSize: 10, x: 0.4, y: 0.98, w: 12.53, colW: [1.05, 0.45, 1.75, 1.0, 0.8, 0.95, 0.95, 0.95, 4.63],
+    rowH: [0.3, 0.3, 0.44, 0.44, 0.44, 0.44, 0.44, 0.4, 0.4, 0.4, 0.4, 0.4] });
+  message(sl, "FY 27-28 plan needs 38,200 ELV (1.8x of FY 26-27) – but Noida is at ~29% and Kadi / Bangalore have not started");
+}
+
 // ---------- Slide 2 : Reasons for not completing plan ----------
 {
   const sl = frame("MSTI Expansion Plan : Reasons for Not Achieving Plan",
